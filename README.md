@@ -46,3 +46,5 @@ You can also give two models the same frozen episode and compare their selection
 3. **Ask for a first batch.** “Go. Find three moments worth clipping from this episode.” On the next run, say **Go** in the same show workspace.
 
 For a small example of the input format, open the [sample episode with three timed lines](examples/sample-catalog.json). Your show workspace holds its footage, renders, reviews and taste profiles.
+
+If your agent is connected to Snipd, try **“Go snip the three most snipped episodes for My First Million.”** The desk uses Snipd’s ranking within the show, looks up each official full-length video and selects moments from those episodes for review. [Snipd workflow](skills/podcast-editorial-desk/references/snipd.md)
