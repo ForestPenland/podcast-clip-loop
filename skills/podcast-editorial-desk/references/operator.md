@@ -4,14 +4,16 @@ Use Python 3.11 or later. Scouting from supplied timed tracks requires only the 
 
 ## Install and say Go
 
-Unzip the skill and run the following from its directory. A project-local install leaves other projects unchanged.
+If your agent has already loaded the plugin, use its installed skill directly. For a standalone project installation, run these commands from the directory containing this skill’s `SKILL.md`. The installer prints the path to the installed skill.
 
 ~~~powershell
 python scripts/install.py "C:\Shows\Example"
 python scripts/desk.py --workspace "C:\Shows\Example" init --show example --title "Example Podcast" --catalog "C:\Incoming\episodes.json"
 ~~~
 
-Open that show project in a skill-aware agent and say **Go**. Its AGENTS.md and desk.json identify the intended show. Use the installed skill explicitly on hosts with manual skill loading. For a publisher feed, substitute `--feed RSS_URL` for `--catalog FILE`. Use a feed URL that returns RSS XML. The agent can resolve a public show page to the publisher's feed. A feed can advertise timed text in VTT, SRT or JSON. Where the publisher permits use, set `--use-enclosures` at setup for local speech transcription. For an authorized video podcast with RSS video files, `--pull-video-enclosures` opts into downloading its media for the edit.
+The default install directory is `.agents/skills` in the chosen project. To use another agent’s skill directory, pass `--skills-dir DIRECTORY` to the installer. A relative directory is resolved against the project. A host that reads Markdown and runs shell commands can also open `SKILL.md` directly, with its sibling scripts, references and assets present.
+
+Open the show project and ask the agent to use `podcast-editorial-desk`. On a configured show, **Go** resumes the saved desk. If the host uses a project instruction file, add the instruction to use this skill when the editor says Go. For a publisher feed, substitute `--feed RSS_URL` for `--catalog FILE`. Use a feed URL that returns RSS XML. The agent can resolve a public show page to the publisher's feed. A feed can advertise timed text in VTT, SRT or JSON. Where the publisher permits use, set `--use-enclosures` at setup for local speech transcription. For an authorized video podcast with RSS video files, `--pull-video-enclosures` opts into downloading its media for the edit.
 
 A show can supply this catalog with local paths relative to the catalog. Times are seconds in the exact named media edition. Include media_sha256 to pin the expected bytes. A transcript can also be an array of inline `cues` with numeric start, end and text. The desk rejects malformed cue order and preserves the original words.
 
@@ -27,7 +29,7 @@ A show can supply this catalog with local paths relative to the catalog. Times a
 }
 ~~~
 
-Use `desk.local.json` in the show workspace for local tool paths. These settings override desk.json. Put machine-specific settings outside the shared skill. Paths below illustrate the Windows format.
+Use `desk.local.json` in the show workspace for local tool paths. These settings override desk.json. Relative file paths resolve from the show workspace. Bare executable names are looked up on PATH. Paths below illustrate the Windows format.
 
 ~~~json
 {
@@ -61,7 +63,7 @@ The default render fits the entire source frame in portrait. It uses a title abo
 | native | The current agent processes the saved packets. Run it under each actual desired model. State records the identity supplied by the host. |
 | ollama | Calls the loopback Ollama chat endpoint with an already installed local model. `go --provider ollama --model INSTALLED_MODEL`. |
 | codex | Uses the signed-in Codex CLI with its explicitly selected model, read-only sandbox and ephemeral execution. The underlying account must expose that model to the CLI. |
-| command | Configure `provider_argv` as a JSON array naming the executable and arguments. One UTF-8 packet arrives on stdin. Return one schema-valid JSON response on stdout. EDITORIAL_DESK_MODEL supplies the requested model name. |
+| command | Configure `provider_argv` as a JSON array naming the executable and arguments. Go runs it from the show workspace. One UTF-8 packet arrives on stdin. Return one schema-valid JSON response on stdout. EDITORIAL_DESK_MODEL supplies the requested model name. |
 
 The native and local paths need no API keys. A selected external CLI adapter receives the packet text, including any pinned taste examples. The adapter does not receive video files. Use a fresh label when changing runtime configuration for the same model.
 

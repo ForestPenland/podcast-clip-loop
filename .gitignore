@@ -4,6 +4,11 @@ __pycache__/
 .env
 .env.*
 
+# Project installs of the shared skill and machine-specific settings
+/.agents/skills/podcast-editorial-desk/
+/.claude/skills/podcast-editorial-desk/
+/.claude/settings.local.json
+
 # Local show workspaces and the documented offline sample
 /Sample show/
 /shows/

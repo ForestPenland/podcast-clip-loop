@@ -258,6 +258,9 @@ def run_selector(args):
     command = json.loads(args.provider_json) if args.provider_json else None
     if command is not None and (not isinstance(command,list) or not command or not all(isinstance(s,str) and s for s in command)):
         raise ValueError("Provider must be a nonempty JSON array of program and arguments")
+    executable = None
+    if command and args.provider_cwd and ("/" in command[0] or "\\" in command[0]):
+        executable = (args.provider_cwd / command[0]).resolve()
     run_id = "r-" + digest([args.snapshot,args.model,args.label])[:20]
     folder = args.workspace/"runs"/run_id
     with run_lock(folder):
@@ -295,6 +298,7 @@ def run_selector(args):
                 started = time.monotonic()
                 try:
                     proc = subprocess.run(command, input=json.dumps(packet,ensure_ascii=False),encoding="utf-8",
+                                          cwd=args.provider_cwd, executable=executable,
                                           capture_output=True,timeout=args.timeout,check=False,
                                           env=dict(os.environ,EDITORIAL_DESK_MODEL=args.model))
                     if proc.returncode:
@@ -374,6 +378,7 @@ def run_cli(argv=None):
     r.add_argument("--model",required=True)
     r.add_argument("--label",default="default",help="Use a new trial label to repeat the same model independently")
     r.add_argument("--provider-json",help='Program argument array; one JSON packet in, one decision JSON out')
+    r.add_argument("--provider-cwd",type=Path,help="Working directory for a configured selector command")
     r.add_argument("--timeout",type=int,default=180)
     r.add_argument("--attempts",type=int,default=2)
     r.add_argument("--batch-size",type=int,help="Try at most this many pending packets during this invocation")

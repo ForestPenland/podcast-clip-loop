@@ -1,6 +1,6 @@
-# Podcast Editorial Kit
+# Start using Podcast Clip Loop
 
-Give this folder to an editor who wants finished clips from a podcast. Open it as a project in Codex and say **“Go. Use this podcast”** with its publisher feed or an episode catalog. The project-local `podcast-editorial-desk` skill runs the desk. Use a fresh copy for each show.
+Give the agent a publisher feed or a local episode catalog and a working folder for the show. The `podcast-editorial-desk` skill contains the editorial instructions, Python tools and review page. Each show keeps its own media and feedback.
 
 ## What you need
 
@@ -8,25 +8,24 @@ Python 3.11 or later runs the desk and the local review page using its standard 
 
 ## Try the desk offline
 
-Run these commands in a fresh copy of the extracted kit. The example has three invented timed lines and no camera file. It exercises setup and inventory without a network call.
+Run these commands from the repository root. The example has one episode and three invented timed lines. It exercises setup and inventory offline. Rendering a real clip also requires the corresponding footage.
 
-```powershell
-$desk = '.agents/skills/podcast-editorial-desk/scripts/desk.py'
-python $desk --workspace 'Sample show' init --show sample --title 'Sample show' --catalog 'examples/sample-catalog.json'
-python $desk --workspace 'Sample show' go --inventory-only
+```sh
+python skills/podcast-editorial-desk/scripts/desk.py --workspace "Sample show" init --show sample --title "Sample show" --catalog examples/sample-catalog.json
+python skills/podcast-editorial-desk/scripts/desk.py --workspace "Sample show" go --inventory-only
 ```
 
-The inventory reports one episode with timed cues. For a real show, open the project and tell Codex which feed or catalog to use. To set it up directly, run `python $desk --workspace . init --show my-show --title "My Show" --catalog "catalog.json"` with a local `catalog.json` in the layout illustrated in the operator guide. Use `--feed` for a publisher RSS feed. A project with a saved show can start with **“Go.”**
+The inventory reports `inventory: 1` and `timed_episodes: 1`. For a real show, change the workspace, show name and catalog. Use `--feed` in place of `--catalog` for a publisher RSS feed. Ask your agent to run the selection with its actual model. The [operator guide](skills/podcast-editorial-desk/references/operator.md) covers inputs, selection and source binding.
 
 ## Install into an existing project
 
-From this kit’s root, run the following with the destination project folder. This copies the skill, viewer and scripts to its project-local `.agents/skills` folder. If the named skill already exists, the installer preserves it and reports that path.
+For a plugin-enabled host, follow the [plugin installation guide](docs/agent-plugins.md). For a standalone skill, copy the entire `skills/podcast-editorial-desk` directory to your agent’s skill directory, or run the installer below. It installs into `.agents/skills` inside the destination project by default. Supply `--skills-dir` for another skill directory.
 
-```powershell
-python .agents/skills/podcast-editorial-desk/scripts/install.py "../My Podcast"
+```sh
+python skills/podcast-editorial-desk/scripts/install.py "../My Podcast"
 ```
 
-Open the destination folder in Codex and say **“Use $podcast-editorial-desk. Go with [publisher feed or local catalog].”** The first setup saves the show configuration. In a project with existing agent instructions, add the sentence **“When I say Go for this podcast, use $podcast-editorial-desk and desk.json.”**
+Open the destination project with your agent and ask it to **use the podcast-editorial-desk skill with your feed or catalog**. In the project’s instructions, you can add **“When I say Go for this podcast, use the podcast-editorial-desk skill and the show’s desk.json.”** An agent without skill discovery can read `SKILL.md` by path and run the scripts beside it.
 
 ## Review and improve
 
@@ -36,6 +35,6 @@ Open the destination folder in Codex and say **“Use $podcast-editorial-desk. G
 - Use **“Learn my taste from my reviews”** to draft evidence-backed rules. Keep held-out episodes out of optimization. Compare the draft against a strong generic baseline using the same model; a tie, loss or inconclusive result is a valid outcome.
 - If a clip goes live, keep its actual final wording and any dated performance observations alongside the show. The agent can pair the editor’s changes with the draft and test a new rule. The editor decides which rule to adopt.
 
-The [operator guide](.agents/skills/podcast-editorial-desk/references/operator.md) covers feed, catalog, render and recovery commands. The [taste method](.agents/skills/podcast-editorial-desk/references/taste-method.md) covers blinded trials, promotion, rollback and profile transfer.
+The [taste method](skills/podcast-editorial-desk/references/taste-method.md) covers blinded trials, promotion, rollback and profile transfer.
 
-To share the workflow again, pass on the original clean kit. A working show folder accumulates private masters, comments, model packets and exports.
+Share the clean plugin or source repository with other teams. A working show folder accumulates private masters, comments, model packets and exports.

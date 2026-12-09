@@ -1,0 +1,12 @@
+{
+  "name": "clip-loop",
+  "owner": { "name": "Forest Penland" },
+  "metadata": { "description": "Podcast clipping and editorial review workflows." },
+  "plugins": [
+    {
+      "name": "podcast-clip-loop",
+      "source": "./",
+      "description": "Select, render and review podcast clips using the show's editorial taste."
+    }
+  ]
+}

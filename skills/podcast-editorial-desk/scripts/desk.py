@@ -114,6 +114,8 @@ def go(ws,a):
         if not command:
             raise ValueError("Configure provider_argv as an argument array in desk.local.json")
         opts=["--provider-json",json.dumps(command),"--timeout",cfg.get("timeout_seconds",360)]
+        if provider=="command":
+            opts+=["--provider-cwd",ws]
     if a.batch_size:
         opts+=["--batch-size",a.batch_size]
     report=engine("run","--snapshot",sid,"--model",model,"--label",a.label,*opts)

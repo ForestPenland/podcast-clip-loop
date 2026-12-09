@@ -68,7 +68,7 @@ def executable(name, config):
     spec = config.get(key) or os.getenv("DESK_" + key.upper()) or name
     found = shutil.which(str(spec))
     if found:
-        return found
+        return str(Path(found).resolve())
     raise ValueError(f"Set {key} in desk.local.json or put {name} on PATH")
 
 
@@ -89,5 +89,9 @@ def settings(ws):
     data = read(ws / "desk.json") if (ws / "desk.json").is_file() else {}
     if (ws / "desk.local.json").is_file():
         data.update(read(ws / "desk.local.json"))
+    for key in ("ffmpeg", "ffprobe", "whisper_cli", "ggml"):
+        value = data.get(key)
+        if value and (key == "ggml" or "/" in value or "\\" in value):
+            data[key] = str((ws / Path(value).expanduser()).resolve())
     return data
 

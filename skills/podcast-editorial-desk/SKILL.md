@@ -5,7 +5,7 @@ description: Operate a local podcast clipping desk. Use when an editor gives a p
 
 # Podcast editorial desk
 
-Run the workflow and return playable local work. The user's show folder owns its footage, preferences, reviews and experiment history. The skill folder contains the executable tools. All commands below use Python 3.11+ and paths relative to this skill unless shown otherwise.
+Run the workflow and return playable local work. The show folder owns the footage, preferences, reviews and experiment history. Use the directory containing this `SKILL.md` as the skill root. Resolve `scripts/`, `assets/` and `references/` against that root, including when the host loads the skill from a plugin cache. Run scripts with Python 3.11+ and pass the show's absolute path as `--workspace SHOW`. The current agent can select moments in native mode using its file and shell tools.
 
 ## Go
 
