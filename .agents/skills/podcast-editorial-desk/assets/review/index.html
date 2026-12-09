@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editorial Desk</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/review.css">
+  <script src="/review.js" defer></script>
+</head>
+<body>
+  <header class="mast"><div class="mast-inner">
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Editorial Desk</div>
+    <span id="show-title" class="show"></span>
+    <nav aria-label="Desk tools"><button id="queue-open" type="button">Queue</button><button id="reviewer-open" type="button">Set reviewer</button></nav>
+  </div></header>
+  <main>
+    <div class="desk-line"><h1>Clip review</h1><div class="progress-wrap"><label for="progress" id="progress-label">Loading…</label><progress id="progress" value="0" max="1"></progress></div></div>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section id="card" class="spread" aria-label="Current clip" hidden>
+      <div class="screen-col">
+        <div class="well"><video id="video" controls playsinline preload="metadata" aria-label="Current clip player"></video><p id="no-media" hidden>Video file unavailable in this workspace.</p></div>
+        <div class="transport"><button id="prev" type="button"><span aria-hidden="true">←</span> Previous</button><span id="position"></span><button id="next" type="button">Next <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="edit-col">
+        <p id="episode" class="episode"></p><h2 id="clip-title"></h2>
+        <div class="headline-actions"><button id="wording-open" type="button">Review headline</button><span id="wording-state"></span></div>
+        <form id="review-form">
+          <fieldset><legend>Your call</legend><div class="choices">
+            <button type="button" data-verdict="keep" aria-pressed="false"><span aria-hidden="true">✓</span> Keep</button>
+            <button type="button" data-verdict="rework" aria-pressed="false"><span aria-hidden="true">↺</span> Rework</button>
+            <button type="button" data-verdict="pass" aria-pressed="false"><span aria-hidden="true">×</span> Pass</button>
+          </div></fieldset>
+          <label for="note">Reason for your call</label><textarea id="note" rows="2" maxlength="8000" placeholder="What earned or lost your interest?"></textarea>
+          <label for="edit">Suggested edit</label><textarea id="edit" rows="2" maxlength="8000" placeholder="Where would you start, trim, or change the cut?"></textarea>
+          <label for="marker-text">Timecoded note</label><div class="marker-input"><output id="time" aria-label="Playback time">00:00</output><input type="text" maxlength="2000" id="marker-text" placeholder="Note at playhead"><button type="button" id="add-marker">Add</button></div>
+          <ul id="markers" aria-label="Saved timecoded notes"></ul>
+          <div class="save-row"><button type="submit" id="save-next" class="primary">Save &amp; next <span aria-hidden="true">→</span></button><button type="button" id="save">Save here</button></div>
+          <div class="review-status"><span id="saved-state"></span><button type="button" id="reveal" class="text-btn" hidden>Reveal model</button><button type="button" id="reload" class="text-btn" hidden>Reload saved review</button><span id="attribution"></span></div>
+        </form>
+      </div>
+    </section>
+    <p id="empty" class="empty" hidden>No clips in this workspace yet.</p>
+  </main>
+  <dialog id="wording-dialog"><form id="wording-form">
+    <div class="dialog-head"><h2>Review headline</h2><button type="button" data-close="wording-dialog" aria-label="Close headline review">×</button></div>
+    <p id="wording-title"></p>
+    <fieldset><legend>Would this headline fit the show?</legend><div class="wording-choices">
+      <label><input type="radio" name="wording" value="works" required> Works</label>
+      <label><input type="radio" name="wording" value="rewrite" required> Needs a rewrite</label>
+    </div></fieldset>
+    <label for="suggested-title">Suggested headline (optional)</label><input id="suggested-title" maxlength="500">
+    <label for="wording-note">Why? (optional)</label><textarea id="wording-note" rows="2" maxlength="8000"></textarea>
+    <p id="wording-error" role="status"></p>
+    <div class="save-row"><button type="submit" class="primary">Save headline</button><button type="button" id="wording-reload" hidden>Reload headline</button></div>
+  </form></dialog>
+  <dialog id="queue-dialog"><div class="dialog-head"><h2>Review queue</h2><button type="button" data-close="queue-dialog" aria-label="Close queue">×</button></div>
+    <div class="queue-tools"><label for="filter">Show</label><select id="filter"><option value="all">All clips</option><option value="pending">Unreviewed</option><option value="reviewed">Reviewed</option><option value="keep">Keep</option><option value="rework">Rework</option><option value="pass">Pass</option></select></div>
+    <ol id="queue-list"></ol><a id="export" class="download" hidden download="editorial-feedback.json">Export my feedback ↓</a>
+  </dialog>
+  <dialog id="reviewer-dialog"><form id="identity-form"><div class="dialog-head"><h2>Reviewer</h2><button type="button" data-close="reviewer-dialog" aria-label="Close reviewer settings">×</button></div>
+    <p>Use the same name to revisit your decisions.</p><label for="reviewer-name">Name</label><input id="reviewer-name" required maxlength="80" autocomplete="off"><button type="submit" class="primary">Use this name</button>
+  </form></dialog>
+</body></html>

@@ -1,0 +1,14 @@
+{
+  "episodes": [
+    {
+      "id": "fixture-01",
+      "title": "The empty shelf (synthetic example)",
+      "transcript_source": "Invented sample cues for local workflow verification",
+      "cues": [
+        {"start": 0, "end": 2, "text": "Our best-selling shelf was empty."},
+        {"start": 2, "end": 4, "text": "Did you run out of stock?"},
+        {"start": 4, "end": 7, "text": "We moved the samples beside the checkout."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+
+# Local show workspaces and the documented offline sample
+/Sample show/
+/shows/
+
+# Show state written when the desk runs in the repository root
+/desk.json
+/desk.local.json
+/session.json
+/review.json
+/splits.json
+/camera-bindings.json
+/.bindings.lock
+/.review-catalog.lock
+/.session.lock
+/exports/
+/runs/
+/sources/
+/snapshots/
+/taste/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Recordings and rendered cuts
+*.mp4
+*.m4a
+*.mp3
+*.mov
+*.mkv
+*.webm
+*.wav

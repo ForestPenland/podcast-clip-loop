@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local source recorder</title>
+<style>html{color-scheme:light}*{box-sizing:border-box}body{max-width:760px;margin:3rem auto;padding:0 1.2rem;color:#1b3025;background:#f8f7f0;font:17px/1.5 "Segoe UI",sans-serif}h1{font:2.7rem/1.1 Georgia,serif;margin-bottom:.5rem}h2{font-size:1.15rem;margin-top:2rem}button,a.action{font:inherit;background:#254f3d;color:white;border:0;border-radius:3px;padding:.5rem .9rem;cursor:pointer}button:disabled{opacity:.45;cursor:default}button,input{margin:4px 5px 4px 0}video{background:#182320;width:100%;max-height:310px}#status{min-height:1.6em}a{color:#244b38}fieldset{border:1px solid #bcc5b9;padding:1rem}label{display:block}output{font-variant-numeric:tabular-nums}small{color:#4e6155}</style></head>
+<body><h1>Local source recorder</h1>
+<p>Record an excerpt from a source whose provider permits recording for this edit. The browser saves picture and original audio together. Choose a short passage with a few seconds of room at both ends.</p>
+<fieldset><legend>Source</legend>
+<button id="tab" type="button">Choose a browser tab</button><small>In the picker, enable “Share tab audio.”</small>
+<label>Or choose a local video <input id="file" type="file" accept="video/*"></label></fieldset>
+<h2>Preview</h2><video id="preview" controls playsinline></video>
+<p><button id="start" disabled>Start recording</button><button id="stop" disabled>Stop and save</button> <output id="clock">0:00</output></p>
+<p id="status" role="status" aria-live="polite">Choose a source to begin.</p><p><a id="save" class="action" hidden download="source-excerpt.webm">Save WebM</a></p>
+<p><small>A recording stops automatically after three minutes. Bind the saved WebM to its matching transcript and camera clocks using desk.py bind. This recorder stays on your device.</small></p>
+<script src="recorder.js"></script></body></html>
