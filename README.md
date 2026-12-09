@@ -3,7 +3,17 @@
 <p align="center"><strong>A local editing desk for turning podcast episodes into short clips.</strong><br>
 Your agent finds and cuts the moments. Your edits teach it what to look for next time.</p>
 
-<p align="center"><a href="docs/agent-plugins.md"><strong>Install the plugin</strong></a> &nbsp;·&nbsp; <a href="Start%20here.md#try-the-desk-offline">Try the offline example</a> &nbsp;·&nbsp; <a href="skills/podcast-editorial-desk/SKILL.md">Read the skill</a></p>
+<p align="center"><a href="#try-the-demo"><strong>Try the demo</strong></a> &nbsp;·&nbsp; <a href="docs/agent-plugins.md">Install the plugin</a> &nbsp;·&nbsp; <a href="skills/podcast-editorial-desk/SKILL.md">Read the skill</a> &nbsp;·&nbsp; <a href="LICENSE">MIT license</a></p>
+
+## Try the demo
+
+Clone this repo and run one command from its root with Python 3.11 or later.
+
+```sh
+python demo.py
+```
+
+Your browser opens the review desk with a seven-second, silent captioned clip. Play it, pause where you would change the edit, and save a note. You can keep the cut and still rewrite its headline. Press **Ctrl+C** in the terminal to stop. Run the command again with the same reviewer name to see what you saved. The demo runs offline. [Clone and first-run instructions](Start%20here.md#try-the-desk-offline)
 
 ## Inside the review desk
 
@@ -21,6 +31,8 @@ The headline gets its own review. Changing *The case of the empty shelf* to *Why
 
 <p align="center"><img src="docs/images/headline-review.webp" width="520" alt="Headline review with the original title and the editor’s proposed question, Why was the best-selling shelf empty?"></p>
 
+**Tried this on your show?** Tell me one clip you’d publish and one you’d cut differently. A timestamp and a sentence is plenty. [Leave feedback on GitHub](https://github.com/ForestPenland/podcast-clip-loop/issues/new)
+
 ## What the next episode can learn
 
 That timecoded note suggests a rule worth testing. *When the answer overturns an obvious assumption, keep the question that sets it up.* The agent can compare that rule with the baseline on held-out episodes. The editor sees the results and chooses whether to use it for future cuts. [How editorial taste is tested](skills/podcast-editorial-desk/references/taste-method.md)
@@ -33,4 +45,4 @@ You can also give two models the same frozen episode and compare their selection
 2. **Give it an episode.** Supply a publisher feed or local episode catalog, a show folder, and footage you can edit. Python 3.11+ runs the desk. FFmpeg and ffprobe render the cuts.
 3. **Ask for a first batch.** “Go. Find three moments worth clipping from this episode.” On the next run, say **Go** in the same show workspace.
 
-To see the inputs before using your own show, run the [offline quickstart](Start%20here.md#try-the-desk-offline). It loads one sample episode with three timed lines. Real footage, renders, reviews and taste profiles stay in the show workspace.
+For a small example of the input format, open the [sample episode with three timed lines](examples/sample-catalog.json). Your show workspace holds its footage, renders, reviews and taste profiles.

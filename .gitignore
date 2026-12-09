@@ -12,6 +12,8 @@ __pycache__/
 # Local show workspaces and the documented offline sample
 /Sample show/
 /shows/
+/.clip-loop-demo/
+/.clip-loop-demo-setup-*/
 
 # Show state written when the desk runs in the repository root
 /desk.json
@@ -35,6 +37,7 @@ __pycache__/
 
 # Recordings and rendered cuts
 *.mp4
+!/examples/demo/empty-shelf.mp4
 *.m4a
 *.mp3
 *.mov

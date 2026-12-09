@@ -1,11 +1,15 @@
 # Install Podcast Clip Loop
 
-Start with a clean clone of the private repository. Keep the podcast's footage, exports and feedback in a separate show workspace. Run the installation commands from the repository root, then open the show workspace in your agent. Both plugins load [the same editorial skill](../skills/podcast-editorial-desk/SKILL.md).
+Clone this public repository and run the commands for your agent from its root.
 
 ```sh
 git clone https://github.com/ForestPenland/podcast-clip-loop.git
 cd podcast-clip-loop
 ```
+
+To try the review desk first, run `python demo.py` with Python 3.11 or later. It opens a bundled clip in your browser. [Demo walkthrough](../Start%20here.md#try-the-desk-offline)
+
+For your own podcast, keep footage, exports and feedback in a separate show workspace. Open that workspace in your agent after installing the plugin. Both plugins load [the same editorial skill](../skills/podcast-editorial-desk/SKILL.md).
 
 ## Codex
 

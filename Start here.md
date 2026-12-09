@@ -2,13 +2,32 @@
 
 Give the agent a publisher feed or a local episode catalog and a working folder for the show. The `podcast-editorial-desk` skill contains the editorial instructions, Python tools and review page. Each show keeps its own media and feedback.
 
-## What you need
-
-Python 3.11 or later runs the desk and the local review page using its standard library. Rendering also needs FFmpeg and ffprobe on PATH, or their paths in the show’s `desk.local.json`. FFmpeg needs the H.264 encoder libx264, AAC and the libass subtitles filter. Supply original camera and audio plus timestamped cues. Local whisper.cpp and a compatible model can create missing cues. Record what media the team can edit and distribute.
-
 ## Try the desk offline
 
-Run these commands from the repository root. The example has one episode and three invented timed lines. It exercises setup and inventory offline. Rendering a real clip also requires the corresponding footage.
+You need Python 3.11 or later and a browser. Get a copy of the public repo once.
+
+```sh
+git clone https://github.com/ForestPenland/podcast-clip-loop.git
+cd podcast-clip-loop
+```
+
+From that folder, start the demo.
+
+```sh
+python demo.py
+```
+
+1. Enter a reviewer name and play *The case of the empty shelf*. The silent, seven-second sample pairs three captioned lines of fictional dialogue with an original illustration.
+2. Pause on the interviewer’s question. Type a **Timecoded note** and click **Add**. Choose **Keep**, **Rework** or **Pass**, then **Save here**.
+3. Open **Review headline**, choose **Needs a rewrite**, type the headline you would publish, and click **Save headline**. Open **Queue → Export my feedback** to see both decisions together.
+
+Press **Ctrl+C** in the terminal when you’re done. The demo stores your reviews in `.clip-loop-demo/` inside this checkout. Run it again and use the same reviewer name to revisit them. To open the printed local URL yourself, run `python demo.py --no-browser`. If the default port is busy, run `python demo.py --port 0`.
+
+## Use your own material
+
+Python’s standard library runs the desk and the local review page. Rendering also needs FFmpeg and ffprobe on PATH, or their paths in the show’s `desk.local.json`. FFmpeg needs the H.264 encoder libx264, AAC and the libass subtitles filter. Supply original camera and audio plus timestamped cues. Local whisper.cpp and a compatible model can create missing cues. Record what media the team can edit and distribute.
+
+To inspect the catalog format, load the demo’s three invented cues into a sample workspace.
 
 ```sh
 python skills/podcast-editorial-desk/scripts/desk.py --workspace "Sample show" init --show sample --title "Sample show" --catalog examples/sample-catalog.json

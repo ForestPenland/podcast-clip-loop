@@ -1,5 +1,6 @@
 ---
 name: podcast-editorial-desk
+license: MIT
 description: Operate a local podcast clipping desk. Use when an editor gives a podcast or says Go in a configured show workspace, wants a second model to select clips, wants a one-clip-at-a-time review, or asks to learn a personal or team taste from edits.
 ---
 

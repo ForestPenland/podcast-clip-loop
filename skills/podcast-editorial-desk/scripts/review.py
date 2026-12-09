@@ -429,13 +429,13 @@ class DeskHandler(BaseHTTPRequestHandler):
                     remaining -= len(chunk)
 
 
-def main():
+def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--workspace", required=True, type=Path)
     p.add_argument("--port", type=int, default=0)
     p.add_argument("--no-browser", action="store_true")
     p.add_argument("--export", type=Path, metavar="JSON", help="Write all human decisions and revision history, then exit.")
-    a = p.parse_args()
+    a = p.parse_args(argv)
     root = a.workspace.resolve()
     try:
         read_catalog(root)
