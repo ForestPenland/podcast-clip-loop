@@ -15,7 +15,7 @@ codex plugin add podcast-clip-loop@clip-loop
 codex plugin list --marketplace clip-loop
 ```
 
-Start a new session in the show workspace. Ask **“Use the podcast-editorial-desk skill to review this podcast”** and supply a publisher feed or local episode catalog. The catalog at `.agents/plugins/marketplace.json` points to the root Agent Plugins manifest. [OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins)
+Start a new session in the show workspace. Ask **“Use the podcast-editorial-desk skill to review this podcast”** and supply a publisher feed or local episode catalog. The host lists the installed skill as `podcast-clip-loop:podcast-editorial-desk`. [OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins)
 
 ## Claude Code
 
