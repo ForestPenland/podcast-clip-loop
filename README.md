@@ -1,23 +1,36 @@
-# Podcast Clip Loop
+<h1 align="center"><img src="docs/images/cover.png" width="100%" alt="Podcast Clip Loop — an audio waveform with a passage marked for clipping"></h1>
 
-Turn podcast episodes into short clips, then use the editor’s feedback to pick and cut the next batch. The agent finds moments in a transcript, renders from authorized local footage, and opens a review queue. The editor can keep a clip, move its opening, or rewrite just its headline.
+<p align="center"><strong>A local editing desk for turning podcast episodes into short clips.</strong><br>
+Your agent finds and cuts the moments. Your edits teach it what to look for next time.</p>
 
-For example, an editor might say, “Start with her guess. The price only works after you hear what she thinks it costs.” Clip Loop saves that note against the exact cut. The agent can turn it into a proposed editing rule, test it on other episodes, and let the editor decide whether to use it next time.
+<p align="center"><a href="docs/agent-plugins.md"><strong>Install the plugin</strong></a> &nbsp;·&nbsp; <a href="Start%20here.md#try-the-desk-offline">Try the offline example</a> &nbsp;·&nbsp; <a href="skills/podcast-editorial-desk/SKILL.md">Read the skill</a></p>
 
-## Start with one episode
+## Inside the review desk
 
-Give your agent the show’s feed or a local episode catalog and say **“Go. Find three moments worth clipping.”** On later runs, say **“Go”** in the configured show workspace. The workflow keeps source media, rendered clips, reviews, and taste profiles in that workspace.
+Give your agent an episode and ask for the moments worth clipping. It uses the transcript to find candidates and authorized footage to render them. Open the review queue to watch each cut, mark **Keep**, **Rework** or **Pass**, and leave a note at the exact second you would change.
 
-| How you work | Where to start |
-| --- | --- |
-| Codex or Claude Code | [Install the plugin for your host](docs/agent-plugins.md) |
-| Another agent that loads Agent Skills | Install the [podcast-editorial-desk skill](skills/podcast-editorial-desk/SKILL.md) in its skill directory. [Project installation](Start%20here.md#install-into-an-existing-project) |
-| An agent with local file and shell access | Point it at the same `SKILL.md` and give it the show folder. It can run the Python tools directly. |
-| Try it offline first | [Run the one-episode example](Start%20here.md#try-the-desk-offline) |
+![The running clip review desk, with the vertical video on the left and an editor’s Keep decision, suggested edit and timecoded note on the right.](docs/images/review-desk.webp)
 
-## Run the loop
+*The screenshots use the kit’s fictional shopkeeper dialogue and an original AI-generated shop illustration.*
 
-1. **Scout and cut.** Freeze the episode inventory, select an exchange with a payoff, bind its source footage, and verify the vertical export. [Operator guide](skills/podcast-editorial-desk/references/operator.md)
-2. **Review.** Watch a clip, mark Keep, Rework or Pass, and leave a time-specific edit. Grade the headline separately when the wording is the only issue.
-3. **Learn and compare.** Draft a rule from attributed feedback. Compare it against the baseline on held-out episodes with the same model, then promote or roll it back. You can also compare different selectors on the same frozen material. [Taste method](skills/podcast-editorial-desk/references/taste-method.md)
-4. **Follow the published cut.** Keep the editor’s final wording and any observed performance tied to the actual post. Those records can inform the next experiment. [Published-work guide](skills/podcast-editorial-desk/references/published-work.md)
+## Keep the cut. Rewrite the headline.
+
+The shopkeeper says their best-selling shelf was empty. The interviewer asks if they ran out of stock. Only then do we learn that the samples moved to the checkout. The demo editor keeps the exchange and marks **00:02** with “Give the question a beat to land.”
+
+The headline gets its own review. Changing *The case of the empty shelf* to *Why was the best-selling shelf empty?* leaves the clip’s Keep decision intact.
+
+<p align="center"><img src="docs/images/headline-review.webp" width="520" alt="Headline review with the original title and the editor’s proposed question, Why was the best-selling shelf empty?"></p>
+
+## What the next episode can learn
+
+That timecoded note suggests a rule worth testing. *When the answer overturns an obvious assumption, keep the question that sets it up.* The agent can compare that rule with the baseline on held-out episodes. The editor sees the results and chooses whether to use it for future cuts. [How editorial taste is tested](skills/podcast-editorial-desk/references/taste-method.md)
+
+You can also give two models the same frozen episode and compare their selections, or pair a published caption with the draft to teach the agent how you write. [Model comparisons](skills/podcast-editorial-desk/references/operator.md#model-adapters-and-recovery) · [Learning from published work](skills/podcast-editorial-desk/references/published-work.md)
+
+## Try it on your show
+
+1. **Load the skill.** Install the plugin for [Codex](docs/agent-plugins.md#codex) or [Claude Code](docs/agent-plugins.md#claude-code). Another agent with local file and shell access can follow the same [skill instructions](skills/podcast-editorial-desk/SKILL.md).
+2. **Give it an episode.** Supply a publisher feed or local episode catalog, a show folder, and footage you can edit. Python 3.11+ runs the desk. FFmpeg and ffprobe render the cuts.
+3. **Ask for a first batch.** “Go. Find three moments worth clipping from this episode.” On the next run, say **Go** in the same show workspace.
+
+To see the inputs before using your own show, run the [offline quickstart](Start%20here.md#try-the-desk-offline). It loads one sample episode with three timed lines. Real footage, renders, reviews and taste profiles stay in the show workspace.
