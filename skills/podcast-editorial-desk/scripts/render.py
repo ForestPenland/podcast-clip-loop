@@ -138,14 +138,17 @@ def checked_conform(ws, recipe, clip, cfg):
     start, end = float(recipe["start"]), float(recipe["end"])
     if not clip["start"] <= start < end <= clip["end"]:
         raise ValueError("Conform must trim within the selected transcript interval")
+    expected = recipe.get("camera_duration", end - start)
+    if type(expected) not in (int, float) or not math.isfinite(expected) or expected <= 0:
+        raise ValueError("Conform camera duration must be a positive finite number")
     info = probe(path, cfg)
     video = next((s for s in info["streams"] if s["codec_type"] == "video"), {})
     audio = next((s for s in info["streams"] if s["codec_type"] == "audio"), {})
     duration = float(info["format"]["duration"])
     if (path.suffix.lower() != ".mp4" or video.get("codec_name") != "h264" or audio.get("codec_name") != "aac"
             or (video.get("width"), video.get("height")) != (1080, 1920)
-            or any(abs(float(s.get("duration", 0)) - (end - start)) > .22 for s in (audio, video))
-            or abs(duration - (end - start)) > .22):
+            or any(abs(float(s.get("duration", 0)) - expected) > .22 for s in (audio, video))
+            or abs(duration - expected) > .22):
         raise ValueError("Conformed MP4 failed the format or duration check")
     call([executable("ffmpeg", cfg), "-nostdin", "-v", "error", "-xerror", "-i", path,
           "-map", "0:v:0", "-map", "0:a:0", "-f", "null", "-"])

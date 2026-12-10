@@ -65,6 +65,7 @@ For a cut with hand-timed captions or a multi-take camera edit, save the complet
   "candidate": "CANDIDATE",
   "start": 380.5,
   "end": 405.1,
+  "camera_duration": 24.6,
   "opening_words": "First spoken words",
   "closing_words": "Last spoken words",
   "sources": [{"file": "sources/camera/take.webm", "sha256": "ACTUAL_SHA256"}],
@@ -72,7 +73,7 @@ For a cut with hand-timed captions or a multi-take camera edit, save the complet
 }
 ```
 
-Use the actual fine-trimmed **transcript clock** inside the frozen selection. List each recorded source in edit order and keep the watch-page clocks in the edit log. Both Go and finish check every file fingerprint, check both streams and their duration, fully decode the vertical export and register it in the usual review queue. This preserves the finished framing and captions on replay. Select a new revision when changing a cut.
+Use the actual fine-trimmed **transcript clock** inside the frozen selection. If the camera edition pauses or cuts differently, set `camera_duration` to the duration from the conformed camera timeline. List each recorded source in edit order and keep the watch-page clocks in the edit log. Both Go and finish check every file fingerprint, check both streams and their duration, fully decode the vertical export and register it in the usual review queue. This preserves the finished framing and captions on replay. Select a new revision when changing a cut.
 
 ## Model adapters and recovery
 
