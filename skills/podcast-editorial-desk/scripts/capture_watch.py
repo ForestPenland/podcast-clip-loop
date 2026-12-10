@@ -124,8 +124,12 @@ def record(args, server, playwright):
         furthest = args.start
         diagnostic = args.receipt.with_suffix(".partial.json")
         while time.monotonic()-clock < args.end-args.start+25:
-            row = video.evaluate("""v=>({time:v.currentTime, playing:!v.paused,ready:v.readyState,
-                width:v.videoWidth,height:v.videoHeight,ad:!!document.querySelector('.ad-showing')})""")
+            row = video.evaluate("""v=>{
+                const r=v.getBoundingClientRect();
+                return {time:v.currentTime, playing:!v.paused, ready:v.readyState,
+                    width:v.videoWidth, height:v.videoHeight, ad:!!document.querySelector('.ad-showing'),
+                    viewport:[innerWidth,innerHeight], box:[r.x,r.y,r.width,r.height], fullscreen:!!document.fullscreenElement};
+            }""")
             row["elapsed"] = round(time.monotonic()-clock,3)
             trace.append(row)
             if len(trace)%14==1:
