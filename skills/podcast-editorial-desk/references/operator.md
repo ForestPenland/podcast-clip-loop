@@ -47,7 +47,7 @@ Use `desk.local.json` in the show workspace for local tool paths. These settings
 
 Go reads and checkpoints the inventory before inference. Whisper transcribes missing tracks locally and caches them by source bytes and model. Audio-only podcast enclosures support scouting. For each selected moment, the renderer needs a video master with the original sound and the same clock, or a verified source mapping. RSS inserted ads and YouTube edits can shift that clock. Bind a full episode camera for subsequent source preparation with `--full-episode` only when it really spans the whole episode.
 
-If the team has a permitted screen recording, match a spoken anchor near the opening and confirm the ending against the source cue. For example, if transcript second 380.5 is camera second 9.2, bind those actual points. Supplying a candidate ID limits the binding to one excerpt. The recorder in assets/recorder captures a normal user-selected browser tab with tab audio and saves locally. It requires the browser's screen-sharing picker. Open recorder.html directly in Chrome or serve that folder on localhost if the browser requires it.
+To make a local camera take from an official public watch link, use the [automated tab recorder](snipd.md#capture-the-selected-passage). If the team has an existing screen recording, match a spoken anchor near the opening and confirm the ending against the source cue. For example, if transcript second 380.5 is camera second 9.2, bind those actual points. Supplying a candidate ID limits the binding to one excerpt. The recorder in assets/recorder captures a normal user-selected browser tab with tab audio and saves locally. It requires the browser's screen-sharing picker. Open recorder.html directly in Chrome or serve that folder on localhost if the browser requires it.
 
 ~~~powershell
 python scripts/desk.py --workspace SHOW bind --episode EP --candidate CANDIDATE --file "C:\Intake\camera.webm" --transcript-at 380.5 --camera-at 9.2 --note "Matched the first question and final answer to this camera take"
@@ -55,6 +55,24 @@ python scripts/desk.py --workspace SHOW finish --run RUN
 ~~~
 
 The default render fits the entire source frame in portrait. It uses a title above landscape picture, source-timed captions, original audio, loudness normalization and a full decode check. `crops` in desk.local.json maps episode IDs to a source-pixel rectangle [width,height,x,y] if a verified static crop better suits a particular show. Cuts with overlapping speakers or multi-camera changes deserve a human reframe before release. To retain both edits, use desk.py finish --run RUN --revision tighter-framing. This reuses the model decisions and preserves the earlier render and its annotations.
+
+### Keeping a finished camera edit in the desk
+
+For a cut with hand-timed captions or a multi-take camera edit, save the completed MP4 and the original recordings inside the show workspace. Put the following receipt in `runs/RUN/conforms/CANDIDATE.json` before `finish`. For a new named edit, use `conforms/REVISION/CANDIDATE.json` and `finish --revision REVISION`. Preserve the previous files when revising a reviewed export.
+
+```json
+{
+  "candidate": "CANDIDATE",
+  "start": 380.5,
+  "end": 405.1,
+  "opening_words": "First spoken words",
+  "closing_words": "Last spoken words",
+  "sources": [{"file": "sources/camera/take.webm", "sha256": "ACTUAL_SHA256"}],
+  "export": {"file": "videos/clip.mp4", "sha256": "ACTUAL_SHA256"}
+}
+```
+
+Use the actual fine-trimmed **transcript clock** inside the frozen selection. List each recorded source in edit order and keep the watch-page clocks in the edit log. Both Go and finish check every file fingerprint, check both streams and their duration, fully decode the vertical export and register it in the usual review queue. This preserves the finished framing and captions on replay. Select a new revision when changing a cut.
 
 ## Model adapters and recovery
 

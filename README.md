@@ -47,4 +47,4 @@ You can also give two models the same frozen episode and compare their selection
 
 For a small example of the input format, open the [sample episode with three timed lines](examples/sample-catalog.json). Your show workspace holds its footage, renders, reviews and taste profiles.
 
-If your agent is connected to Snipd, try **“Go snip the three most snipped episodes for My First Million.”** The desk uses Snipd’s ranking within the show, looks up each official full-length video and selects moments from those episodes for review. [Snipd workflow](skills/podcast-editorial-desk/references/snipd.md)
+If your agent is connected to Snipd, try **“Go snip the three most snipped episodes for My First Million.”** The desk finds the show's three most-snipped episodes, selects a passage from each, and matches it to the official full-length video. For public-source production, the agent records the playing watch tab with its audio, aligns and captions each cut, and delivers vertical MP4s to the local review desk. [Snipd workflow and capture setup](skills/podcast-editorial-desk/references/snipd.md)

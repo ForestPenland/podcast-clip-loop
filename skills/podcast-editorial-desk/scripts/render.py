@@ -117,6 +117,45 @@ def render_one(ws, target, clip, episode, cfg, cache):
         return result
 
 
+def checked_conform(ws, recipe, clip, cfg):
+    """Accept an editor's camera cut only when its sources, export and timing verify."""
+    def checked_file(item):
+        if not isinstance(item, dict) or not isinstance(item.get("file"), str) or not item["file"]:
+            raise ValueError("Each conform file needs a workspace path and SHA-256")
+        path = (ws / item["file"]).resolve()
+        if not path.is_relative_to(ws) or not path.is_file() or digest_file(path) != item.get("sha256"):
+            raise ValueError(f"Conformed media is missing or changed: {path.name}")
+        return path
+
+    if (not isinstance(recipe, dict) or recipe.get("candidate") != clip["id"]
+            or not isinstance(recipe.get("sources"), list) or not recipe["sources"]):
+        raise ValueError("Conform needs this candidate and its recorded sources")
+    for source in recipe["sources"]:
+        checked_file(source)
+    path = checked_file(recipe["export"])
+    if any(type(recipe.get(k)) not in (int, float) for k in ("start", "end")):
+        raise ValueError("Conform trim points must be numbers")
+    start, end = float(recipe["start"]), float(recipe["end"])
+    if not clip["start"] <= start < end <= clip["end"]:
+        raise ValueError("Conform must trim within the selected transcript interval")
+    info = probe(path, cfg)
+    video = next((s for s in info["streams"] if s["codec_type"] == "video"), {})
+    audio = next((s for s in info["streams"] if s["codec_type"] == "audio"), {})
+    duration = float(info["format"]["duration"])
+    if (path.suffix.lower() != ".mp4" or video.get("codec_name") != "h264" or audio.get("codec_name") != "aac"
+            or (video.get("width"), video.get("height")) != (1080, 1920)
+            or any(abs(float(s.get("duration", 0)) - (end - start)) > .22 for s in (audio, video))
+            or abs(duration - (end - start)) > .22):
+        raise ValueError("Conformed MP4 failed the format or duration check")
+    call([executable("ffmpeg", cfg), "-nostdin", "-v", "error", "-xerror", "-i", path,
+          "-map", "0:v:0", "-map", "0:a:0", "-f", "null", "-"])
+    hashes = [s["sha256"] for s in recipe["sources"]]
+    source_hash = hashes[0] if len(hashes) == 1 else hashlib.sha256("\n".join(hashes).encode()).hexdigest()
+    receipt = dict(duration=duration, source_sha256=source_hash, export_sha256=recipe["export"]["sha256"])
+    adjusted = dict(clip, start=start, end=end, opening_words=recipe["opening_words"], closing_words=recipe["closing_words"])
+    return path, adjusted, receipt
+
+
 def render(ws, run, revision=None):
     safe_id(run)
     if revision:
@@ -142,7 +181,12 @@ def render(ws, run, revision=None):
             ep = {**ep, **binding}
         try:
             with lock(path.with_suffix(".lock")):
-                receipt = render_one(ws, path, clip, ep, cfg, cache)
+                conforms = folder/"conforms"
+                recipe = (conforms/revision if revision else conforms)/(cid+".json")
+                if recipe.is_file():
+                    path, clip, receipt = checked_conform(ws, read(recipe), clip, cfg)
+                else:
+                    receipt = render_one(ws, path, clip, ep, cfg, cache)
             success.append(dict(id=uid, candidate_id=cid, run_id=run, edit_revision=revision, model=meta.get("model",""),
                                 file=path.relative_to(ws).as_posix(), episode=ep["title"], episode_id=ep["id"],
                                 source_url=ep.get("url",""), title=clip["title"], start=clip["start"],

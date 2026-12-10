@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "podcast-clip-loop",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Cut podcast episodes into clips and use editorial feedback to improve future selections.",
   "author": { "name": "Forest Penland" },
   "repository": "https://github.com/ForestPenland/podcast-clip-loop",

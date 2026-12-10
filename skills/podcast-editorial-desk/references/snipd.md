@@ -19,7 +19,21 @@
 
 Check the publisher episode page, its linked video player, and any official video enclosure. If needed, search the show's official video channel using the episode number, guest and distinctive title words. A video title or release date can differ from the podcast's. Check the channel or publisher identity and match the content using the guest, episode notes, runtime and a spoken anchor as available. A trailer, Short or third-party repost does not establish a full-episode match.
 
-Keep a ranked episode on the list if its video is missing or ambiguous. Record the reason and continue with the other episodes. A verified watch link gives the editor a reference. Rendering uses authorized local footage or a permitted media path. Match the first and last words around the proposed cut against the camera edition, especially when a podcast feed contains inserted ads.
+Keep a ranked episode on the list if its video is missing or ambiguous. Record the reason and continue with the other episodes. When a usable local master exists, bind it. When the operator requests capture from the official watch page, use the tab-capture workflow below for eligible public playback. A local audio audition is an intermediate edit. Deliver the camera MP4 when the capture succeeds.
+
+## Capture the selected passage
+
+Find the opening and closing words on the official video clock. Leave several seconds on either side for trimming. From the skill directory, use the local recorder with the verified watch URL, start and end in seconds, and a new output path. Automated tab selection uses an existing desktop Chrome install and the optional Python Playwright package. Install the latter in the project's Python environment with `python -m pip install playwright` if needed.
+
+```sh
+python scripts/capture_watch.py "https://www.youtube.com/watch?v=VIDEO_ID" 120 175 "BATCH/sources/camera/take.webm"
+```
+
+The recorder opens the watch page in an isolated Chrome session, records the selected tab's picture and sound, and saves a JSON trace of the player clock beside the WebM. Use ordinary playback for the selected source and intended use. If the automated recorder is unavailable, the included [manual tab recorder](../assets/recorder/recorder.html) accepts a browser-tab selection with shared audio. Record any playback or access blocker in the source manifest.
+
+Verify speech at both ends and inspect the capture for ads, visible controls, frozen frames and audio gaps. If an otherwise playable watch page stops partway through a long passage, record shorter 25–35 second windows with 5–8 seconds of common speech. Align the overlapping audio before joining. Keep one continuous copy of the speech and cut both pictures on that same clock. Retain both capture traces and play back the join.
+
+If audio scouting used a different edition, line up the same spoken words or correlate the audio at several points before binding the take. Use the [source clock and bind instructions](operator.md#batch-size-and-source-clocks), finish the edits, and play each decoded MP4 in the local review desk. Keep source recordings separate from the final exports and record the capture method and intended distribution scope.
 
 ## Run the selected batch
 
