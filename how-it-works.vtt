@@ -1,0 +1,65 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.433
+How does your AI know
+which moment to clip?
+
+00:00:02.433 --> 00:00:05.563
+Podcast Clip Loop is a free,
+open-source skill.
+
+00:00:05.563 --> 00:00:07.313
+Your agent reads the instructions
+
+00:00:07.313 --> 00:00:08.767
+and runs the tools.
+
+00:00:08.767 --> 00:00:11.167
+Give it a recording and
+a timed transcript.
+
+00:00:11.167 --> 00:00:12.500
+A feed works too.
+
+00:00:12.500 --> 00:00:15.933
+Ask it to find a moment where
+the obvious answer is wrong.
+
+00:00:15.933 --> 00:00:17.303
+The agent picks the opening,
+
+00:00:17.303 --> 00:00:19.967
+checks the payoff,
+and explains its choice.
+
+00:00:19.967 --> 00:00:22.547
+Clip Loop cuts the video
+and times the captions.
+
+00:00:22.547 --> 00:00:24.433
+Here’s the actual result.
+
+00:00:24.433 --> 00:00:27.500
+[Host] What do you do with the
+bread that’s left at closing time?
+
+00:00:27.500 --> 00:00:30.100
+[Baker] For months we sold
+it half price at six.
+
+00:00:30.100 --> 00:00:33.433
+Then our regulars started
+showing up at five fifty-nine.
+
+00:00:33.433 --> 00:00:34.900
+[Host] You taught people to wait.
+
+00:00:34.900 --> 00:00:39.833
+[Baker] Exactly. Now we make croutons.
+Nobody waits outside for those.
+
+00:00:39.833 --> 00:00:41.113
+You decide what to keep.
+
+00:00:41.113 --> 00:00:43.103
+Get the skill on GitHub.
