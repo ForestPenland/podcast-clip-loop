@@ -58,6 +58,45 @@ def enclosure_kind(ep):
     return "unknown"
 
 
+def tidy_asr_vtt(payload):
+    """Repair degenerate whisper.cpp cues without dropping or rewording speech.
+
+    whisper.cpp occasionally emits a cue with no text or with end <= start,
+    which the strict cue parser rightly rejects. Blank cues carry no speech and
+    are removed. A zero-length cue with words is folded into its neighbour so
+    every recognised word stays in the track in its original order.
+    """
+    text = payload.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
+    blocks = []
+    for block in text.split("\n\n"):
+        lines = block.strip().splitlines()
+        at = next((i for i, line in enumerate(lines) if "-->" in line), None)
+        if at is None:
+            continue
+        start, end = (part.strip().split()[0] for part in lines[at].split("-->", 1))
+        words = " ".join(" ".join(lines[at+1:]).split())
+        blocks.append([start, end, words])
+    seconds = lambda stamp: sum(float(p) * 60 ** i for i, p in enumerate(reversed(stamp.replace(",", ".").split(":"))))
+    cues = []
+    for start, end, words in blocks:
+        if not words:
+            continue
+        if seconds(end) <= seconds(start):
+            if cues:
+                cues[-1][2] += " " + words
+                continue
+            # No earlier cue to absorb it: carry the words forward.
+            cues.append([start, start, words])
+            continue
+        if cues and seconds(cues[-1][1]) <= seconds(cues[-1][0]):
+            # A carried-forward leading fragment joins this first timed cue.
+            cues[-1] = [cues[-1][0], end, cues[-1][2] + " " + words]
+            continue
+        cues.append([start, end, words])
+    cues = [c for c in cues if seconds(c[1]) > seconds(c[0])]
+    return ("WEBVTT\n\n" + "\n\n".join(f"{a} --> {b}\n{w}" for a, b, w in cues) + "\n").encode("utf-8")
+
+
 def transcribe(folder, media, cfg, source_sha, clock, offset, model_cache):
     ggml = Path(cfg.get("ggml") or os.getenv("DESK_GGML","")).resolve()
     if not ggml.is_file():
@@ -74,6 +113,7 @@ def transcribe(folder, media, cfg, source_sha, clock, offset, model_cache):
             call([executable("ffmpeg",cfg),"-v","error","-y","-i",media,"-vn","-ac","1","-ar","16000","-c:a","pcm_s16le",tmp/"speech.wav"])
             call([executable("whisper-cli",cfg),"-m",ggml,"-l",language,"-f",tmp/"speech.wav",
                   "-ovtt","-ml","52","-sow","-of",tmp/"speech"])
+            (tmp/"speech.vtt").write_bytes(tidy_asr_vtt((tmp/"speech.vtt").read_bytes()))
             parse_cues((tmp/"speech.vtt").read_bytes())
             os.replace(tmp/"speech.vtt",track)
     receipt = folder/(recipe+".json")
