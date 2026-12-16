@@ -1,6 +1,8 @@
 # Install Podcast Clip Loop
 
-Clone this public repository and run the commands for your agent from its root.
+For a first cut, [try the sample episode with your AI](https://forestpenland.github.io/podcast-clip-loop/#try). The starter ZIP includes the complete skill and a fictional recording. You can use it without installing a plugin.
+
+To install the plugin for your own show, clone this public repository and run the commands for your agent from its root.
 
 ```sh
 git clone https://github.com/ForestPenland/podcast-clip-loop.git

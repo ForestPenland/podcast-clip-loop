@@ -2,6 +2,12 @@
 
 Give the agent a publisher feed or a local episode catalog and a working folder for the show. The `podcast-editorial-desk` skill contains the editorial instructions, Python tools and review page. Each show keeps its own media and feedback.
 
+## Find and cut your first clip
+
+[Open the interactive example](https://forestpenland.github.io/podcast-clip-loop/) to choose a moment and see the agent’s pick. To make a cut with your own AI, [get the starter ZIP and copy the prompt](https://forestpenland.github.io/podcast-clip-loop/#try). Extract the whole ZIP, open **Podcast-Clip-Loop** in Codex, Claude Code or another agent with file and shell access, and paste the prompt. The skill, recording and timed transcript are included.
+
+Use Python 3.11 or later. For video, put FFmpeg and ffprobe on your PATH. Run \`python first_run.py\` in the extracted folder to check your setup. Your agent can still find a passage if the video tools are missing.
+
 ## Try the desk offline
 
 You need Python 3.11 or later and a browser. Get a copy of the public repo once.

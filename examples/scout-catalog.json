@@ -1,0 +1,111 @@
+{
+  "episodes": [
+    {
+      "id": "side-street-01",
+      "title": "The bakery on the corner",
+      "transcript_source": "Side Street Radio, an original fictional one-minute interview for scouting practice. This text-only catalog has no associated footage.",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 4.633,
+          "text": "Welcome to Side Street Radio. Today, we’re at the bakery on the corner."
+        },
+        {
+          "start": 4.633,
+          "end": 7.7,
+          "text": "We started with one oven and a folding table."
+        },
+        {
+          "start": 7.7,
+          "end": 9.733,
+          "text": "Was that your first choice for a kitchen?"
+        },
+        {
+          "start": 9.733,
+          "end": 12.033,
+          "text": "It was the only one I could afford."
+        },
+        {
+          "start": 12.033,
+          "end": 16.233,
+          "text": "And opening the oven meant moving the table. Every single time."
+        },
+        {
+          "start": 16.233,
+          "end": 17.967,
+          "text": "How early do you have to get here?"
+        },
+        {
+          "start": 17.967,
+          "end": 22.633,
+          "text": "Four in the morning. I mix the dough, put on a record, then make coffee."
+        },
+        {
+          "start": 22.633,
+          "end": 25.933,
+          "text": "Your best seller is a loaf you don’t sell. How does that work?"
+        },
+        {
+          "start": 25.933,
+          "end": 28.633,
+          "text": "We put one loaf in the window every morning."
+        },
+        {
+          "start": 28.633,
+          "end": 30.367,
+          "text": "And nobody’s allowed to buy it?"
+        },
+        {
+          "start": 30.367,
+          "end": 33.567,
+          "text": "Right. At noon, we slice it up and give it away."
+        },
+        {
+          "start": 33.567,
+          "end": 37.833,
+          "text": "People taste it, then come back on Friday to pick up a whole loaf."
+        },
+        {
+          "start": 37.833,
+          "end": 39.5,
+          "text": "So what are you actually selling?"
+        },
+        {
+          "start": 39.5,
+          "end": 43.933,
+          "text": "Friday preorders. That one loaf is our entire marketing budget."
+        },
+        {
+          "start": 43.933,
+          "end": 47.0,
+          "text": "What do you do with the bread that’s left at closing time?"
+        },
+        {
+          "start": 47.0,
+          "end": 49.6,
+          "text": "For months we sold it half price at six."
+        },
+        {
+          "start": 49.6,
+          "end": 52.933,
+          "text": "Then our regulars started showing up at five fifty-nine."
+        },
+        {
+          "start": 52.933,
+          "end": 54.4,
+          "text": "You taught people to wait."
+        },
+        {
+          "start": 54.4,
+          "end": 59.333,
+          "text": "Exactly. Now we make croutons. Nobody waits outside for those."
+        },
+        {
+          "start": 59.333,
+          "end": 63.2,
+          "text": "Next week, a repair shop that charges by the story."
+        }
+      ]
+    }
+  ]
+}
