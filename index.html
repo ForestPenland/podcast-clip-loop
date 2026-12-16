@@ -92,6 +92,7 @@ footer{border-top:1px solid var(--line);display:flex;gap:20px 33px;flex-wrap:wra
 <section class="audition" aria-label="Play three possible openings"><div class="flex mono"><span class="dot">A fictional podcast</span><span>01:03</span></div>
 <div class="tape"><video width="1280" height="720" controls playsinline preload="metadata" poster="bakery.png" id="episode" src="episode.mp4" aria-label="Side Street Radio, The bakery on the corner"></video></div>
 <div class="subtitle"><h3>Listen to three openings.</h3><div id="spoken" hidden></div></div>
+<p id="playbackHelp" role="status" hidden></p>
 <button class="pick" type="button" aria-pressed="false" data-start="4.633" data-end="16.233"><span aria-hidden="true">▶</span><b>The tiny kitchen</b><time>00:05</time></button>
 <button class="pick" type="button" aria-pressed="false" data-start="22.633" data-end="43.933"><span aria-hidden="true">▶</span><b>The loaf you can’t buy</b><time>00:23</time></button>
 <button class="pick" type="button" aria-pressed="false" data-start="43.933" data-end="59.333"><span aria-hidden="true">▶</span><b>The closing-time discount</b><time>00:44</time></button>
@@ -180,6 +181,19 @@ player.addEventListener('ended',displayCue);
 
 const notes=['The tiny kitchen is a self-contained joke. The agent looked for a decision that backfired, so it chose the discount instead.','The loaf story was the other strong contender. Its very first question tells you the loaf never sells. The agent wanted to save the twist for later.','The agent chose this one too. The regulars’ timing turns a sensible discount into a problem.'];
 function idle(){for(const b of picks)b.querySelector('span').textContent='▶';all.textContent='Play full episode'}
+const playbackHelp=document.getElementById('playbackHelp');
+let playbackRequest=0;
+async function playEpisode(){
+ const request=++playbackRequest;
+ playbackHelp.hidden=true;
+ try{await player.play()}
+ catch(error){
+  if(request!==playbackRequest||error.name==='AbortError')return;
+  playbackHelp.textContent=error.name==='NotAllowedError'?'Press play on the episode to hear this part.':'Playback is unavailable. You can still compare picks and read the transcript below.';
+  playbackHelp.hidden=false;
+ }
+}
+player.addEventListener('playing',()=>{playbackHelp.hidden=true});
 const deactive=()=>{active=null;endAt=null;idle();for(const b of picks)b.setAttribute('aria-pressed','false')};
 picks.forEach((b,i)=>b.addEventListener('click',async()=>{
  if(active===b&&!player.paused){player.pause();return}
@@ -187,13 +201,13 @@ picks.forEach((b,i)=>b.addEventListener('click',async()=>{
  deactive();active=b;endAt=Number(b.dataset.end);b.setAttribute('aria-pressed','true');feedback.hidden=false;feedback.textContent=notes[i];
  document.querySelector('#compare').textContent='Compare with the agent ↓';
  if(!resume)player.currentTime=Number(b.dataset.start)+.003;
- try{await player.play()}catch(e){feedback.textContent='Press play on the episode to hear this part.'}
+ await playEpisode();
  if(!player.paused&&active===b)b.querySelector('span').textContent='Ⅱ';
 }));
 all.addEventListener('click',async()=>{
  if(!active&&!player.paused){player.pause();return}
  deactive();player.currentTime=0;
- try{await player.play()}catch(e){all.textContent='Use the player to start'}
+ await playEpisode();
 });
 function tick(){
  if(endAt!==null&&player.currentTime>=endAt-.025&&!player.paused){
@@ -206,7 +220,7 @@ player.addEventListener('timeupdate',tick);
 player.addEventListener('play',()=>{if(active)active.querySelector('span').textContent='Ⅱ';else all.textContent='Pause episode';cancelAnimationFrame(frameId);frameId=requestAnimationFrame(update)});
 player.addEventListener('pause',()=>{cancelAnimationFrame(frameId);idle()});
 player.addEventListener('seeking',()=>{if(active&&(player.currentTime<Number(active.dataset.start)-.15||player.currentTime>Number(active.dataset.end)+.15))deactive()});
-document.querySelector('#compare').addEventListener('click',()=>player.pause());
+document.querySelector('#compare').addEventListener('click',()=>{++playbackRequest;player.pause()});
 for(const v of document.querySelectorAll('video'))v.addEventListener('play',()=>{for(const other of document.querySelectorAll('video'))if(v!==other)other.pause()});
 for(const button of document.querySelectorAll('button[data-prompt]')){
  const original=button.textContent;
